@@ -95,44 +95,66 @@
       <h2 id="software-title">Software projects</h2>
       <div class="two-column project-list">
         <article class="project-card">
-          <img src="assets/comlab-feedback.jpg" alt="Colorful task notes organized on a whiteboard" width="1100"
-            height="733" loading="lazy">
+          <img src="assets/comlab-feedback.jpg"
+            alt="ComLab workflow from user feedback to organized tickets, AI triaging, and summaries" width="960"
+            height="540" loading="lazy">
           <h3>ComLab</h3>
-          <p>Best Use of Snowflake API at Hacks for Hackers Hackathon by MLH. An AI platform that streamlines feedback
-            by converting user tickets into actionable insights through automated triaging and summarization.</p>
+          <p>ComLab is an AI platform that turns user feedback into actionable insights for developers. Users can submit
+            bug reports, feature requests, and other tickets to an organization, while developers can track their status
+            and see community votes. Snowflake-powered triaging and summaries help organize priorities and identify
+            themes across the feedback. The application connects a React interface, Next.js backend routes, and MongoDB
+            storage. ComLab won Best Use of Snowflake API at the MLH Hacks for Hackers hackathon.</p>
           <div class="project-links"><a href="https://devpost.com/software/comlab-an1uem">View project &rarr;</a></div>
         </article>
         <article class="project-card">
 
           <h3>Ranking Engine</h3>
-          <p>A low-latency pairwise voting engine using FastAPI, Redis leaderboards, and asynchronous batch persistence
-            to PostgreSQL.</p>
+          <p>Ranking Engine is a pairwise voting application built with FastAPI, Redis, and PostgreSQL. Users choose
+            between two items and can retract or change their vote, with the leaderboard updating through Redis. Votes
+            also enter a Redis Stream so a background worker can save them to PostgreSQL in batches. The design
+            separates immediate leaderboard updates from database writes and uses vote identifiers to handle retries
+            without recording the same event twice.</p>
 
         </article>
         <article class="project-card">
 
           <h3>PictureBook</h3>
-          <p>Create picturebooks using an interactive editor. Get access to AI image generation features to aid in the
-            storytelling process.</p>
+          <p>PictureBook combines an interactive picturebook editor with AI image generation to support the storytelling
+            process. It brings story text and illustrations into the same creative workflow, with generated images
+            available to help develop the visual side of a book. The project explores how a focused editor can make
+            image-generation features useful within a specific task. A key design question is how to keep that workflow
+            approachable while giving the author control over the story and its presentation.</p>
 
         </article>
         <article class="project-card">
 
           <h3>Logic Gate Simulator</h3>
-          <p>Create, run, and visualize different logic circuits in an interactive environment.</p>
+          <p>Logic Gate Simulator lets users create, connect, and run digital circuits in a visual workspace. It
+            supports AND, OR, NOT, NAND, and XOR gates, with input values that can be toggled to see how outputs change.
+            Circuits can run all at once or step by step, and designs can be saved in browser local storage. Built with
+            Next.js and Tailwind CSS, the project connects a graphical interface with the rules of Boolean logic. It
+            also provides a direct connection to the digital design topics in ECE 2020.</p>
           <div class="project-links"><a href="https://lg-sim.aadittalele.com">View project &rarr;</a></div>
 
         </article>
         <article class="project-card">
 
           <h3>Physics Engine</h3>
-          <p>Create celestial bodies. Simulate simple Newtonian physics in space.</p>
+          <p>Physics Engine is a visual sandbox for creating celestial bodies and simulating simple Newtonian physics.
+            It brings a mathematical model of motion into an environment where the results can be observed on screen.
+            The project connects programming with physical systems and makes simulated behavior something to explore
+            visually. It is one of the projects in my portfolio that focuses on turning an abstract concept into an
+            interactive tool.</p>
 
         </article>
         <article class="project-card">
 
           <h3>Todo App</h3>
-          <p>A simple app for creating, editing, and deleting todos.</p>
+          <p>Todo App provides a focused interface for creating, editing, and deleting tasks. It is built with Next.js,
+            Tailwind CSS, and Firebase, with sign-up and login flows around the task-management experience. Its small
+            scope brings together several parts of an application: interface state, stored data, and user
+            authentication. It provides a practical example of connecting a frontend to a managed backend around a clear
+            everyday task.</p>
 
         </article>
       </div>
