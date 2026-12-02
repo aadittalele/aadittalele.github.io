@@ -28,6 +28,16 @@
     <p class="intro">Software projects and my ECE Discovery Project.</p>
     <section id="discovery" aria-labelledby="discovery-title">
       <h2 id="discovery-title">ESP32 Smart Clock and Weather Display</h2>
+      <div class="text-section case-study" id="discovery-summary">
+        <h3>An Overview</h3>
+        <p>For my ECE 1100 Discovery Project, I built an ESP32 smart clock and weather display that combines a physical device with a web application. My goal was to put the time, outdoor weather, and configurable countdown alarms in one place. The project connects my interest in backend software with embedded systems, since information and settings from a browser have to produce useful output on an OLED screen and physical actions through an LED and buzzer.</p>
+        <p>The ESP32 connects to Wi-Fi, retrieves outdoor weather from Open-Meteo, and displays it alongside NTP-synchronized local time. The display includes weather details such as temperature, humidity, rain conditions, and wind. I wrote the firmware in C++ using the Arduino framework and managed the project with PlatformIO. The breadboard prototype brings the controller, display, LED, and buzzer together into a working device.</p>
+        <p>I built the web app using React and Vite and deployed it on Vercel. Serverless API functions use Vercel Blob to store location settings and countdown alarm requests. The ESP32 polls the API every five seconds, applies location changes, and loads alarm requests. This separates the browser interface from the device while giving them a way to exchange settings and status.</p>
+        <p>Alarm execution happens locally after the ESP32 loads and acknowledges a request. The countdown runs independently of the internet connection, so the browser does not need to remain open to keep the timer running. When it ends, the LED flashes and the buzzer sounds for five seconds. Separate timer callbacks keep the alert timing independent of network requests, and persistent flash storage retains settings and alarm state across restarts. The device also reports completion to the web app.</p>
+        <p>The completed system demonstrates the full path from a user changing a setting to the ESP32 acting on it. It also makes the distinction between network-dependent updates and local execution concrete: fetching new requests needs connectivity, while a countdown already accepted by the device can continue independently.</p>
+        <p>Two challenges were the small screen and learning the basics of I<sup>2</sup>C communication for the display. Fitting time, weather, and alarm information into a readable layout required thinking about the limits of the hardware. The project showed me that a working software feature also needs an interface that makes sense on the device where it will be used.</p>
+        <p>The result is a working prototype with opportunities for improvement. Future work includes syncing Google Calendar events, improving the interface or using a bigger screen, and adding a proper battery source. I also want to add a password or login and restrict the web controls to authorized users. Building the clock gave me practical experience connecting a web backend, network communication, persistent device state, and physical outputs in one system.</p>
+      </div>
       <figure><img class="project-cover esp32-photo" src="assets/esp32.jpg"
           alt="My ESP32 smart clock prototype with an OLED weather display, buzzer, and LED on a breadboard"
           width="5712" height="4284" loading="lazy">
@@ -42,16 +52,8 @@
           only with a web application, I needed the screen, network connection, alarm settings, buzzer, and LED to work
           together as one system.</p>
         <h3>Technical implementation</h3>
-        <p>This project combines an ESP32 weather clock with a simple web app built using React and Vite. The app is
-          deployed on Vercel, where serverless API functions use Vercel Blob to store location settings and countdown
-          alarm requests. The ESP32 polls the API every five seconds, applies location changes, retrieves weather from
-          Open-Meteo, and displays weather information alongside NTP-synchronized local time on an OLED. The firmware is
-          written in C++ using the Arduino framework and managed with PlatformIO.</p>
-        <p>Alarm execution happens locally on the ESP32. After loading and acknowledging a request, the device runs the
-          countdown independently of its internet connection, then flashes an LED and sounds a buzzer for five seconds.
-          Separate timer callbacks keep the alert timing independent of network requests, while persistent flash storage
-          retains settings and alarm state across restarts. The device reports completion back to the web app, keeping
-          the interface informed without relying on the browser to run the timer.</p>
+        <p>The web app is built with React and Vite and deployed on Vercel. Serverless API functions use Vercel Blob to store location settings and countdown alarm requests. The ESP32 polls the API every five seconds, applies location changes, and retrieves weather from Open-Meteo. The OLED shows weather alongside NTP-synchronized local time. Firmware is written in C++ using the Arduino framework and managed with PlatformIO.</p>
+        <p>After loading and acknowledging an alarm request, the ESP32 runs the countdown locally, independently of its internet connection. When it ends, the LED flashes and the buzzer sounds for five seconds. Separate timer callbacks keep alert timing independent of network requests. Persistent flash storage retains settings and alarm state across restarts, and the device reports completion to the web app without relying on the browser to run the timer.</p>
         <h3>The outcome</h3>
         <p>The finished prototype displays NTP-synchronized local time, retrieves outdoor weather from Open-Meteo, and
           supports countdown alarms configured through the web app. Once the device loads a request, it runs the
@@ -62,26 +64,17 @@
           controls. These would make the device more practical to use beyond the initial build.</p>
         <h3>Challenges</h3>
         <ul class="project-notes">
-          <li><strong>Small screen:</strong> The display was too small to show all the information comfortably. Fitting
-            the clock, weather, and alarm information into a readable layout was a challenge.</li>
-          <li><strong>Learning I<sup>2</sup>C:</strong> I had to learn a little about I<sup>2</sup>C to understand how
-            the ESP32 communicates with the display. This was a new part of connecting the software to the hardware.
-          </li>
+          <li><strong>Small screen:</strong> Fitting the clock, weather, and alarm information into a readable layout.</li>
+          <li><strong>I<sup>2</sup>C:</strong> Learning the basics of communication between the ESP32 and display.</li>
         </ul>
         <h3>What I learned</h3>
-        <p>This project helped me see how interface design and hardware choices affect each other. A feature can work in
-          software but still be difficult to use on a small screen. It also connected my interest in backend systems
-          with an embedded device, since settings and external data have to become useful information and actions on the
-          clock itself.</p>
+        <p>I learned how hardware limits shape interface design and how web settings, network data, and physical outputs work together in an embedded system.</p>
         <h3>Future work</h3>
         <ul class="project-notes">
-          <li><strong>Google Calendar:</strong> Sync calendar events and show upcoming appointments on the display.</li>
-          <li><strong>Display and UI:</strong> Improve the layout or use a bigger screen so that information is easier
-            to read.</li>
-          <li><strong>Battery power:</strong> Add a proper battery source to make the device more convenient to place
-            and use.</li>
-          <li><strong>Private web controls:</strong> Add a password or login and restrict access to authorized users so
-            the controls are not publicly accessible.</li>
+          <li><strong>Google Calendar:</strong> Display upcoming events.</li>
+          <li><strong>Display and UI:</strong> Improve the layout or use a bigger screen.</li>
+          <li><strong>Battery power:</strong> Add a dedicated battery source.</li>
+          <li><strong>Private web controls:</strong> Add a password or login and restrict access to authorized users.</li>
         </ul>
       </div>
       <div class="text-section project-demo">
