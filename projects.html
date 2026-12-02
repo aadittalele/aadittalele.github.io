@@ -27,59 +27,71 @@
     <h1>Projects</h1>
     <p class="intro">Software projects and my ECE Discovery Project.</p>
     <section id="discovery" aria-labelledby="discovery-title">
-      <h2 id="discovery-title">ESP32 Smart Clock and Weather Display (Work in Progress)</h2>
+      <h2 id="discovery-title">ESP32 Smart Clock and Weather Display</h2>
       <figure><img class="project-cover esp32-photo" src="assets/esp32.jpg"
-          alt="An Espressif ESP-WROOM-32 development board" width="1280" height="983" loading="lazy">
+          alt="My ESP32 smart clock prototype with an OLED weather display, buzzer, and LED on a breadboard"
+          width="5712" height="4284" loading="lazy">
       </figure>
       <div class="text-section case-study" id="discovery-overview">
         <h3>The problem</h3>
-        <p>A clock can tell me the time, but getting ready for the day also means checking the weather, deciding what to
-          wear, and keeping track of alarms. My Discovery Project brings those tasks into one device: a Wi-Fi connected
-          smart alarm clock built around an ESP32. I want it to combine an OLED display, a buzzer, and an LED with
-          indoor sensing and online weather information.</p>
-        <p>The OLED screen will display the time and date, the current alarm or stopwatch status, outdoor weather,
-          indoor temperature and humidity, and a recommendation for what to wear. The outdoor information I want to
-          include covers temperature, humidity, rain, and wind. The goal is to make the device useful as a quick
-          reference while still allowing more detailed control through a web interface.</p>
-        <h3>The planned process</h3>
-        <p>I plan to develop the device in stages. First, I will establish a working connection between the ESP32 and
-          OLED display and get the time and date onto the screen. Then I will add the DHT11 temperature and humidity
-          sensor so that the device can report indoor conditions. Keeping these steps separate should make it easier to
-          check the wiring and identify which part needs attention if something does not behave as expected.</p>
-        <p>Next, I will connect the device to Wi-Fi and retrieve outdoor weather through an API. The display will bring
-          the indoor and outdoor information together, and I will add a graphical clothing recommendation based on the
-          weather. I will need to decide how often to refresh the data and how to show that information is unavailable
-          or out of date. Those details are part of making the display understandable.</p>
-        <p>The alarm function will use a buzzer and a flashing LED. I want to be able to create and configure alarms
-          rather than fixing one alarm time in the program. A button will be part of the hardware controls, and I plan
-          to add a web interface for alarms and display settings. My longer-term aim is to use an interface on my
-          personal website to control the device; the connection between that interface and the ESP32 still needs to be
-          designed and tested.</p>
-        <p>My approximate parts list includes an ESP development board, OLED display, DHT11 sensor, RGB LED, active or
-          passive buzzer, button, breadboard, jumper wires, resistors, and a USB-C cable. I have purchased the
-          development kit linked below. I also plan to use The Hive and consult an ESP32 web-server tutorial and the
-          ESP32 documentation while building the project. The exact parts and implementation may change as I test the
-          design.</p>
-        <h3>The intended outcome</h3>
-        <p>I will consider the project complete when the device displays the time and date, shows outdoor weather from
-          an API, measures indoor temperature and humidity, and provides a graphical suggestion for what to wear. It
-          should allow alarms to be created or configured and activate both the buzzer and flashing LED when an alarm
-          occurs. The web interface should let me control alarms and other settings.</p>
-        <p>These are intended outcomes, not completed results. My testing will need to check each feature individually
-          and then check how the complete device behaves together. I will record whether display updates interfere with
-          alarm timing, whether settings take effect correctly, and what happens if the Wi-Fi connection or weather API
-          is unavailable. I will add actual observations and any remaining limitations after testing.</p>
-        <h3>Reflection &amp; next steps</h3>
-        <p>This project gives me a way to connect software engineering with embedded hardware. It involves a user
-          interface, external data, device state, and physical outputs in the same system. My next step is to assemble a
-          small working version and confirm the display and sensor connections before adding more features. As the build
-          develops, I will document my decisions, add an original photo or video, and replace this planning section with
-          a reflection on what actually worked and what I would change.</p>
+        <p>I wanted to build a clock that brings the time, outdoor weather, and alarms together in one device. Checking
+          that information usually means opening a phone or several separate screens. My ECE 1100 Discovery Project is
+          an ESP32 smart clock with an OLED display and a web interface, giving me a compact display on my desk and a
+          way to change its settings from a browser.</p>
+        <p>The project also gave me a way to connect my software interests with physical hardware. Instead of working
+          only with a web application, I needed the screen, network connection, alarm settings, buzzer, and LED to work
+          together as one system.</p>
+        <h3>Technical implementation</h3>
+        <p>This project combines an ESP32 weather clock with a simple web app built using React and Vite. The app is
+          deployed on Vercel, where serverless API functions use Vercel Blob to store location settings and countdown
+          alarm requests. The ESP32 polls the API every five seconds, applies location changes, retrieves weather from
+          Open-Meteo, and displays weather information alongside NTP-synchronized local time on an OLED. The firmware is
+          written in C++ using the Arduino framework and managed with PlatformIO.</p>
+        <p>Alarm execution happens locally on the ESP32. After loading and acknowledging a request, the device runs the
+          countdown independently of its internet connection, then flashes an LED and sounds a buzzer for five seconds.
+          Separate timer callbacks keep the alert timing independent of network requests, while persistent flash storage
+          retains settings and alarm state across restarts. The device reports completion back to the web app, keeping
+          the interface informed without relying on the browser to run the timer.</p>
+        <h3>The outcome</h3>
+        <p>The finished prototype displays NTP-synchronized local time, retrieves outdoor weather from Open-Meteo, and
+          supports countdown alarms configured through the web app. Once the device loads a request, it runs the
+          countdown locally. When the countdown ends, the buzzer sounds and the LED flashes for five seconds. Settings
+          and alarm state persist across restarts, and the device reports completion back to the web interface.</p>
+        <p>The result is still a breadboard prototype rather than a finished consumer device. Its most useful next
+          improvements are a clearer display layout, a dedicated battery source, and restricted access to the web
+          controls. These would make the device more practical to use beyond the initial build.</p>
+        <h3>Challenges</h3>
+        <ul class="project-notes">
+          <li><strong>Small screen:</strong> The display was too small to show all the information comfortably. Fitting
+            the clock, weather, and alarm information into a readable layout was a challenge.</li>
+          <li><strong>Learning I<sup>2</sup>C:</strong> I had to learn a little about I<sup>2</sup>C to understand how
+            the ESP32 communicates with the display. This was a new part of connecting the software to the hardware.
+          </li>
+        </ul>
+        <h3>What I learned</h3>
+        <p>This project helped me see how interface design and hardware choices affect each other. A feature can work in
+          software but still be difficult to use on a small screen. It also connected my interest in backend systems
+          with an embedded device, since settings and external data have to become useful information and actions on the
+          clock itself.</p>
+        <h3>Future work</h3>
+        <ul class="project-notes">
+          <li><strong>Google Calendar:</strong> Sync calendar events and show upcoming appointments on the display.</li>
+          <li><strong>Display and UI:</strong> Improve the layout or use a bigger screen so that information is easier
+            to read.</li>
+          <li><strong>Battery power:</strong> Add a proper battery source to make the device more convenient to place
+            and use.</li>
+          <li><strong>Private web controls:</strong> Add a password or login and restrict access to authorized users so
+            the controls are not publicly accessible.</li>
+        </ul>
+      </div>
+      <div class="text-section project-demo">
+        <h3>Project demo</h3>
+        <a href="https://www.youtube.com/shorts/aARR9BpSKh8" target="_blank" rel="noopener noreferrer">Watch the project demo on YouTube</a>
       </div>
       <details class="text-section resources">
         <summary>Parts &amp; project resources</summary>
         <ul>
-          <li>ESP development board, OLED display, DHT11 sensor, RGB LED, buzzer, button, breadboard, jumper wires,
+          <li>ESP32 development board, OLED display, LED, buzzer, button, breadboard, jumper wires,
             resistors, USB-C cable.</li>
           <li><a
               href="https://www.amazon.com/ELEGOOTutorial-Development-MicrocontrollerCompatible/dp/B0FR4RGDYN">Development
@@ -87,7 +99,7 @@
           <li><a href="https://www.youtube.com/watch?v=wGIGs0nl_JU">ESP32 Web Server tutorial</a></li>
           <li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/index.html">ESP32 documentation</a>
           </li>
-          <li>Planned Georgia Tech resource: The Hive.</li>
+          <li>Georgia Tech resource: The Hive.</li>
         </ul>
       </details>
     </section>

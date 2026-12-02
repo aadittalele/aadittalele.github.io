@@ -1,8 +1,7 @@
 Image sources
 
 assets/esp32.jpg
-Ubahnverleih, Wikimedia Commons (CC0)
-https://commons.wikimedia.org/wiki/File:ESP32_Espressif_ESP-WROOM-32_Dev_Board.jpg
+Original ESP32 smart clock project photo
 
 assets/star-wars.svg
 Wikimedia Commons (public domain logo)
